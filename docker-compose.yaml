@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+    # Uncomment below for NVIDIA GPU on capable hosts
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - capabilities: ["gpu"]
+    #           driver: nvidia
+    #           count: all
+    # environment:
+    #   - OLLAMA_KEEP_ALIVE=24h
+
+  app:
+    build: .
+    container_name: ollama-chat-app
+    depends_on:
+      - ollama
+    ports:
+      - "8501:8501"  # Streamlit UI
+      - "8000:8000"  # FastAPI API
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - BACKEND_URL=http://localhost:8000
+    restart: unless-stopped
+    # For Linux hosts that need host access:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
+volumes:
+  ollama_models:

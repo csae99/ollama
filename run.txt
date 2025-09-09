@@ -1,0 +1,9 @@
+docker compose exec ollama ollama pull mistral
+
+docker compose exec ollama ollama pull llama3:8b-instruct-q4_K_M
+
+docker compose exec ollama ollama list
+
+docker compose exec ollama ollama pull mistral
+docker compose exec ollama ollama pull phi3:mini
+docker compose exec ollama ollama pull tinyllama
